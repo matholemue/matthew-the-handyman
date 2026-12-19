@@ -1,0 +1,353 @@
+@font-face {
+  font-family: Newsreader;
+  src: url(newsreader.woff2) format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url(dm-sans.woff2) format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --page: #f9f8f3;
+  --paper: #fffefa;
+  --ink: #243d33;
+  --text: #24372f;
+  --secondary: #5e6a62;
+  --line: #dedfd6;
+  --outline: #cfd4c9;
+  --accent: #346451;
+  --invert: #fffef8;
+  --tint: #ebf0e8;
+  --focus: #187c67;
+  --serif: Newsreader, Georgia, serif;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #141f1f;
+  --paper: #1e2c2b;
+  --ink: #f5f0dd;
+  --text: #e8eee7;
+  --secondary: #b3c4bb;
+  --line: #344744;
+  --outline: #47605a;
+  --accent: #afd4bf;
+  --invert: #152a24;
+  --tint: #293e38;
+  --focus: #ffd594;
+}
+* {box-sizing: border-box}
+[hidden], .symbols {display: none !important}
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 400 1rem/1.5 "DM Sans", system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+button, input {background: none; font: inherit; color: inherit; padding: 0; border: 0}
+button {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: 8px;
+  font-weight: 500;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible {outline: 3px solid var(--focus); outline-offset: 4px}
+svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+  flex: none;
+}
+.wrap {width: min(1080px, 89%); margin-inline: auto}
+h1, h2, p {margin: 0}
+h1, h2, .routine-title {font-family: var(--serif); letter-spacing: -.035em; font-weight: 500; line-height: 1.14}
+h1, h2 {color: var(--ink)}
+h1 {display: flex; gap: 10px; align-items: center; font-size: 2.2rem; margin-right: auto; padding-top: 6px}
+.mark {width: 2.7rem; height: 2.7rem; margin: -7px 0 0 -3px; stroke-width: 2.65; color: var(--accent)}
+h2 {font-size: 2rem}
+header {border-bottom: 1px solid var(--line)}
+.top {min-height: 86px; display: flex; align-items: center; gap: 24px}
+.round {border-radius: 50%; width: 44px; flex: none}
+#theme {border: 1px solid var(--outline)}
+#about, .silent {font-size: .92rem}
+#about svg, .silent svg {width: 18px; height: 18px}
+main.wrap {padding: 42px 0 36px}
+.section-head {display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px}
+.silent {display: inline-flex; align-items: center; gap: 7px; color: var(--secondary); padding-bottom: 4px}
+#routines {display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px}
+.routine {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 22px;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  aspect-ratio: 1.64;
+  padding: clamp(18px,2vw,26px);
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 5px;
+  text-align: left;
+  width: 100%;
+}
+.grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: .29;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+  z-index: -1;
+}
+.bedtime {background-color: #35446b; background-image: url(bedtime.svg); color: #fffaf0}
+.seated {background-color: #f6ceab; background-image: url(seated.svg); color: #502f22}
+.quick {background-color: #b1d9d2; background-image: url(quick.svg); color: #123f40}
+.routine-title {font-size: clamp(1.55rem,2.45vw,1.93rem); padding-top: 2px}
+.meta {font-size: .925rem; display: inline-flex; align-items: center; gap: 6px}
+.meta i {display: inline-block; width: 3px; height: 3px; border-radius: 50%; background: currentColor; margin: 0 3px}
+.meta svg {width: 16px; height: 16px}
+.play {
+  margin-top: auto;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #fffef2f5;
+  color: #253c34;
+  box-shadow: 0 2px 9px #172d4220;
+}
+.play svg {width: 21px; height: 21px}
+[data-theme="dark"] .routine {filter: brightness(.85)}
+.library {margin-top: 48px}
+.library h2 {padding-top: 6px}
+.searchbox {
+  position: relative;
+  outline: 1px solid var(--outline);
+  outline-offset: -1px;
+  background: var(--paper);
+  border-radius: 25px;
+  display: flex;
+  align-items: center;
+  color: var(--secondary);
+  width: min(40%, 310px);
+}
+.searchbox > svg {position: absolute; left: 16px; pointer-events: none}
+#search {
+  color: var(--text);
+  outline: none;
+  width: 100%;
+  padding: 10px 44px;
+  min-height: 46px;
+  border-radius: inherit;
+}
+#search::-webkit-search-cancel-button {-webkit-appearance: none}
+#search::placeholder {color: var(--secondary); opacity: 1}
+.searchbox:focus-within {outline: 2px solid var(--focus)}
+#clear {position: absolute; right: 1px}
+.filters {display: flex; gap: 9px; flex-wrap: wrap; margin: 0 0 18px}
+.filters button {
+  font-size: .93rem;
+  border: 1px solid var(--outline);
+  padding: 6px 19px;
+  border-radius: 40px;
+}
+.filters [aria-pressed="true"], #toggle, #clear-filters {
+  background: var(--accent);
+  color: var(--invert);
+  border-color: var(--accent);
+}
+#exercises {display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 50px}
+.exercise {
+  padding: 16px 4px 16px 0;
+  text-align: left;
+  justify-content: flex-start;
+  gap: 15px;
+  border-bottom: 1px solid var(--line);
+}
+.badge {display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%}
+.badge svg {width: 24px; height: 24px; stroke-width: 1.55}
+.wind {background: #e0edeb; color: #306964}
+.lotus {background: #eae6f3; color: #6b5688}
+.stretch {background: #f6e6d6; color: #995631}
+[data-theme="dark"] .badge {filter: brightness(.8)}
+.exercise-title {font-size: 1.06rem; letter-spacing: -.015em; font-weight: 550}
+.length {color: var(--secondary); font-weight: 400; margin-left: auto; white-space: nowrap; font-size: .93rem}
+.exercise > svg {width: 17px; color: var(--secondary)}
+#empty, footer {text-align: center; color: var(--secondary); padding: 36px 0 0}
+footer {font-size: .9rem}
+#clear-filters {margin-top: 18px; padding: 8px 18px; border-radius: 30px}
+.sr-only {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap}
+
+/* Practice and help */
+html:has(dialog[open]) {overflow: hidden}
+dialog {
+  margin: auto;
+  border: 1px solid var(--line);
+  padding: 22px 32px 26px;
+  background: var(--paper);
+  color: var(--text);
+  border-radius: 26px;
+  width: min(94%, 510px);
+  max-width: none;
+  max-height: 94vh;
+  max-height: 94dvh;
+  overscroll-behavior: contain;
+  box-shadow: 0 22px 90px #0b211932;
+}
+dialog::backdrop {background: #13241f88; backdrop-filter: blur(6px)}
+.bar {display: flex; align-items: center; justify-content: space-between; margin-right: -10px; gap: 8px}
+.bar h2 {padding-top: 6px}
+.bar .round svg {width: 24px; height: 24px}
+#help p {margin-top: 16px}
+#practice-name {font-weight: 550; color: var(--accent)}
+#segments {display: flex; gap: 6px; margin-top: 6px}
+#segments span {height: 4px; background: var(--line); border-radius: 8px; flex: 1}
+#segments .filled {background: var(--accent)}
+#step-title {text-align: center; margin: 27px 0 15px; text-wrap: balance}
+.dial {
+  width: clamp(138px,22vh,175px);
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin: 0 auto;
+  color: var(--accent);
+}
+.dial svg {position: absolute; width: 100%; height: 100%; stroke-width: 3; stroke: var(--line)}
+#arc {stroke: var(--accent)}
+#clock {font-size: clamp(2.3rem,6vh,3rem); line-height: 1.1; font-variant-numeric: tabular-nums; letter-spacing: -.04em}
+#phase {font-size: .86rem; color: var(--secondary); margin-top: 3px}
+#instructions {padding: 0; list-style: none; margin: 22px 0 24px; counter-reset: cue}
+#instructions li {display: flex; gap: 12px; align-items: flex-start; line-height: 1.48}
+#instructions li + li {margin-top: 12px}
+#instructions li::before {
+  counter-increment: cue;
+  content: counter(cue);
+  display: grid;
+  flex: none;
+  place-items: center;
+  font-size: .83rem;
+  font-weight: 600;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: var(--accent);
+  background: var(--tint);
+}
+#controls {display: flex; justify-content: space-between; gap: 8px; margin-top: 22px}
+#controls button {color: var(--accent); flex: 1; border-radius: 28px}
+#controls #toggle {flex: 1.8; font-weight: 600; color: var(--invert); min-height: 52px}
+#up-next {text-align: center; margin-top: 16px; font-size: .9rem; color: var(--secondary)}
+@media (prefers-reduced-motion: no-preference) {
+  .play, .exercise > svg {transition: transform .2s ease}
+  #arc {transition: stroke-dashoffset .2s linear}
+}
+@media (hover: hover) {
+  .routine:hover .play {transform: scale(1.1)}
+  .exercise:hover > svg {transform: translateX(3px)}
+  .exercise:hover .exercise-title, #about:hover {color: var(--accent); text-decoration: underline; text-underline-offset: 4px}
+  .filters button[aria-pressed="false"]:hover, .round:hover, #controls button:not(#toggle):hover {background: var(--tint)}
+  #toggle:hover, #clear-filters:hover {filter: brightness(1.12)}
+}
+@media (max-width: 990px) {
+  .wrap {width: 92%}
+  #routines {gap: 14px}
+  .routine {padding: 17px; border-radius: 18px}
+  .routine-title {font-size: 1.5rem}
+  .meta {font-size: .86rem}
+  .play {width: 40px; height: 40px}
+  #exercises {column-gap: 28px}
+  .exercise {gap: 10px}
+}
+@media (max-width: 815px) {
+  .wrap {width: min(calc(100% - 36px),540px)}
+  .top {min-height: 70px; gap: 12px}
+  h1 {font-size: 1.9rem; gap: 7px}
+  .mark {width: 2.25rem; height: 2.25rem}
+  #about {font-size: .87rem; gap: 5px}
+  main.wrap {padding-top: 26px}
+  h2 {font-size: 1.65rem}
+  .section-head {margin-bottom: 13px}
+  .silent {font-size: .82rem; gap: 5px}
+  .silent svg {width: 16px}
+  #routines {grid-template-columns: 1fr; gap: 12px}
+  .routine {aspect-ratio: 2.32; padding: 16px 20px; gap: 2px}
+  .routine-title {font-size: 1.6rem}
+  .meta {font-size: .875rem}
+  .library {margin-top: 30px}
+  .library h2 {padding-top: 0}
+  .library .section-head {align-items: stretch; flex-direction: column}
+  .searchbox {width: 100%}
+  .filters {gap: 6px; margin-bottom: 6px}
+  .filters button {font-size: .85rem; padding: 5px 10px; flex-grow: 1}
+  #exercises {grid-template-columns: 1fr}
+  .exercise {padding: 13px 0; gap: 12px}
+  .exercise-title {font-size: 1rem}
+  .length {font-size: .86rem}
+  .badge {width: 40px; height: 40px}
+}
+@media (max-width: 480px), (max-height: 720px) {
+  dialog {padding: 12px 20px 18px; border-radius: 22px}
+  #step-title {font-size: 1.65rem; margin: 20px 0 12px}
+  #segments {margin-top: 3px}
+  #practice-name {font-size: .94rem}
+  #instructions {margin: 16px 0}
+  #instructions li {gap: 9px; font-size: .97rem; line-height: 1.42}
+  #instructions li + li {margin-top: 10px}
+  .dial {width: 134px}
+  #clock {font-size: 2.3rem}
+  #controls {margin-top: 18px}
+  #controls button {flex-direction: column; gap: 3px; font-size: .82rem}
+  #controls #toggle {flex-direction: row; font-size: 1rem; gap: 7px}
+  #up-next {font-size: .85rem; margin-top: 12px}
+}
+@media (max-width: 380px) {
+  .wrap {width: calc(100% - 28px)}
+  .top {gap: 7px}
+  #about svg {display: none}
+  .routine {padding: 12px 17px}
+  .filters {gap: 4px}
+  .filters button {font-size: .8rem; padding: 6px}
+  .exercise {gap: 8px}
+  .exercise-title {font-size: .975rem}
+  dialog {padding-inline: 15px}
+  .silent {font-size: .76rem}
+}
+@media (max-width: 345px) {
+  .silent svg {display: none}
+  .filters button {font-size: .77rem; padding-inline: 5px}
+  .routine-title {font-size: 1.5rem}
+  #about {font-size: .8rem}
+}
+@media (max-height: 680px) {
+  #step-title {margin: 14px 0 8px}
+  .dial {width: auto; flex-direction: row; gap: 12px; aspect-ratio: auto}
+  .dial svg {display: none}
+  #clock {font-size: 2rem}
+  #instructions {margin: 14px 0}
+  #controls {margin-top: 14px}
+}
+@media (max-height: 590px) {
+  dialog {padding-block: 6px 12px}
+  #instructions li + li {margin-top: 6px}
+  #step-title {margin-top: 10px}
+  #up-next {margin-top: 8px}
+}

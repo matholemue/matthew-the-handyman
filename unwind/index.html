@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unwind • Guided routines &amp; gentle exercises</title>
+  <meta name="description" content="Choose a two- or five-minute routine, or take a quiet moment with a single breathing, relaxation or movement exercise. Silent timers, no sign-in.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" href="newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="practices.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M6 4.8q0-2.1 2-1L20 11q1.6 1 0 2L8 20.2q-2 1.1-2-1Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4.5" d="M8 5v14m8-14v14"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M3.5 4v6h6M4 10a8.5 8.5 0 1 1 1.6 7.5"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m5 5 10 7-10 7zM19 5v14"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="angle" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 14A9.2 9.2 0 0 1 10 3.1 9.2 9.2 0 1 0 20.9 14Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m-15.6 0 1.5-1.5M18.3 5.7l1.5-1.5"/></symbol>
+    <symbol id="wind" viewBox="0 0 24 24"><path d="M2.5 8h9.1a2.9 2.9 0 1 0-2.9-2.9M2 12h16a3.4 3.4 0 1 0-3.2-4.5M4 16h8a2.7 2.7 0 1 1-2.6 3.4"/></symbol>
+    <symbol id="lotus" viewBox="0 0 24 24"><path d="M12 18C6 13 8 7 12 3c4 4 6 10 0 15Zm-4-8Q5.5 8 2 8q0 12 10 12 10 0 10-12-3.5 0-6 2"/></symbol>
+    <symbol id="stretch" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.6"/><path d="M3 6q9 9 18 0m-9 4.5V14m-5.5 7 5.5-7 5.5 7"/></symbol>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".73" numOctaves="3" stitchTiles="stitch"/></filter>
+  </svg>
+  <header>
+    <div class="wrap top">
+      <h1><svg class="mark" aria-hidden="true" viewBox="0 0 48 48"><path d="M4 24c8-7 15 4 25-1s11-3 15-2M5 31c9-6 14 4 24-1 5-3 10-4 14-2M11 37c9 1 14 3 26-2M12 16a12.4 12.4 0 0 1 23-3"/></svg>Unwind</h1>
+      <button id="about"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.25" stroke-width="2"/></svg>How it works</button>
+      <button class="round" id="theme" aria-label="Dark mode" aria-pressed="false"><svg aria-hidden="true"><use href="#moon"/></svg></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>Enable JavaScript to use the exercise library and timers.</noscript>
+    <section aria-labelledby="routines-title">
+      <div class="section-head">
+        <h2 id="routines-title">Guided routines</h2>
+        <span class="silent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M7.5 7.5 6 9H3v6h3l6 5v-8m0-5V4l-1.6 1.4M16 9a5 5 0 0 1 1 3m2-6a9 9 0 0 1 1.4 9"/></svg>Silent timers</span>
+      </div>
+      <div id="routines"></div>
+    </section>
+    <section class="library" aria-labelledby="library-title">
+      <div class="section-head">
+        <h2 id="library-title">Exercise library</h2>
+        <div class="searchbox">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/></svg>
+          <input type="search" id="search" placeholder="Search exercises" aria-label="Search exercises" autocomplete="off">
+          <button class="round" id="clear" aria-label="Clear search" hidden><svg aria-hidden="true"><use href="#x"/></svg></button>
+        </div>
+      </div>
+      <div class="filters" role="group" aria-label="Filter exercises">
+        <button aria-pressed="true">All</button>
+        <button aria-pressed="false">Breathing</button>
+        <button aria-pressed="false">Relaxation</button>
+        <button aria-pressed="false">Movement</button>
+      </div>
+      <div id="results" class="sr-only" role="status"></div>
+      <div id="exercises"></div>
+      <div id="empty" hidden>
+        <p>No exercises found. Try another word or category.</p>
+        <button id="clear-filters">Show all exercises</button>
+      </div>
+    </section>
+    <footer>Move at your own pace. Pause or skip anything that feels uncomfortable.</footer>
+  </main>
+  <dialog id="help" aria-labelledby="help-title">
+    <div class="bar">
+      <h2 id="help-title">How it works</h2>
+      <button class="round" aria-label="Close help" autofocus><svg aria-hidden="true"><use href="#x"/></svg></button>
+    </div>
+    <p>Choose a routine or search for one exercise. You can read the instructions before you press Start.</p>
+    <p>The timer is silent. Watch for each step to change automatically. On supported devices, the screen stays awake while the timer runs.</p>
+    <p>Pause for a break, skip a step or restart from the beginning. Closing the timer ends your practice.</p>
+    <p>Breathe normally and keep movements small. If you feel pain or dizziness, stop and rest.</p>
+  </dialog>
+  <dialog id="player" aria-labelledby="practice-name" aria-describedby="step-title">
+    <div class="bar">
+      <span id="practice-name"></span>
+      <button id="close" class="round" aria-label="Close practice" autofocus><svg aria-hidden="true"><use href="#x"/></svg></button>
+    </div>
+    <div id="segments" aria-hidden="true"></div>
+    <div id="announcement" class="sr-only" role="status" aria-atomic="true"></div>
+    <h2 id="step-title"></h2>
+    <div class="dial">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="56"/>
+        <circle id="arc" cx="60" cy="60" r="56" pathLength="100" stroke-dasharray="100" transform="rotate(-90 60 60)"/>
+      </svg>
+      <span id="clock" role="timer" aria-label="Time left in this exercise"></span>
+      <span id="phase"></span>
+    </div>
+    <ol id="instructions"></ol>
+    <div id="controls">
+      <button id="restart"><svg aria-hidden="true"><use href="#again"/></svg>Restart</button>
+      <button id="toggle"><svg aria-hidden="true"><use href="#play"/></svg><span>Start</span></button>
+      <button id="skip"><svg aria-hidden="true"><use href="#next"/></svg><span>Skip</span></button>
+    </div>
+    <p id="up-next"></p>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" preserveAspectRatio="none">
+  <style>@media (min-aspect-ratio: 2/1) { #sun {transform: translate(292px,105px) scale(.695,1) translate(-292px,-105px)} }</style>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f4c2a0"/><stop offset=".66" stop-color="#ffdfac"/><stop offset="1" stop-color="#f8dfb9"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#fff8c9" stop-opacity=".7"/><stop offset="1" stop-color="#ffdfa1" stop-opacity="0"/></radialGradient>
+    <path id="bird" fill="none" stroke="#805646" stroke-width="1.8" stroke-linecap="round" d="M-9-3Q-4-4 0 2 3-3 10-3"/>
+    <g id="cypress">
+      <path d="M-1 0h3L1-30h-2Z"/>
+      <path d="M0-5C-14-9-8-44-6-58l1-10 1-5c1-13 3-26 5-25 2 2 3 17 5 31l2 12 1 13C11-21 9-8 0-5Z"/>
+      <path fill="#fff3ba" opacity=".12" d="M0-94Q1-73-2-59c3 21-4 28-2 48-7-10-2-46 4-83"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h420v260H0z"/>
+  <circle fill="url(#glow)" cx="292" cy="105" r="107"/>
+  <circle id="sun" fill="#fff4ce" cx="292" cy="105" r="41"/>
+  <g fill="#fff0d5" opacity=".56">
+    <path d="M93 142c35-2 38-10 71-8 16-7 41-11 62-8 15 4 18 9 50 10l-80 3Z"/>
+    <path d="M319 91q25-2 32-5c24-10 36 1 54-6l15-3v13Z"/>
+  </g>
+  <use href="#bird" x="260" y="52"/><use href="#bird" transform="translate(282 37) scale(.68) rotate(8)"/>
+  <use href="#bird" transform="translate(243 69) scale(.55) rotate(-8)"/>
+  <path fill="#efae7f" d="M0 142q38 2 65 14c56 24 98-8 146-7l36-8c30-10 51-6 81-16 44-16 55-23 92-23v158H0Z"/>
+  <path fill="#da8662" d="M0 127c42-1 82 29 128 35 52 6 64-9 111-1l99 29H0Z"/>
+  <path fill="#bd6852" d="M0 187c34 0 76 9 147-9s85 3 134-15q74-35 139-29v126H0Z"/>
+  <path fill="#e69a57" d="M0 161c24-9 80 1 117 15 61 24 112 15 175 63H0Z"/>
+  <path fill="#8c553d" d="M172 202c40-9 89-29 133-28s64-16 115-14v100H172Z"/>
+  <g fill="#685537">
+    <use href="#cypress" transform="translate(223 204) scale(.5 .53)"/><use href="#cypress" transform="translate(234 200) scale(.44 .4)"/>
+    <use href="#cypress" transform="translate(252 198) scale(.59 .52)"/>
+  </g>
+  <path fill="#f3bb6e" d="M84 260c86-67 176-75 251-76l85-9v85Z"/>
+  <path fill="#d7924a" d="M0 195c90-1 159 26 201 31q132 13 219-27v61H0Z"/>
+  <path fill="#a9773f" d="M0 178q75 5 147 32c24 10 46 18 98 25l93 25H0Z"/>
+  <g fill="#454c36">
+    <use href="#cypress" transform="translate(336 214) scale(.95 .84)"/><use href="#cypress" transform="translate(364 206) scale(1.28 1.38)"/>
+    <use href="#cypress" transform="translate(388 204) scale(.79 1.03)"/>
+  </g>
+  <path fill="#7b753d" d="M87 260c61-12 115-29 200-43 43-7 103-28 133-25v68Z"/>
+  <path fill="#ecc078" d="M199 260c18-20 128-40 86-45-32-3-26-17 22-26-36 11-43 18-17 21 87 8-48 27-53 50Z"/>
+  <path fill="#575a36" d="M0 210q76 1 139 24c53 17 102 8 173 26H0Z"/>
+  <path fill="#374432" d="M253 260c47-7 97-42 167-47v47Z"/>
+  <g fill="#374432">
+    <ellipse cx="399" cy="222" rx="21" ry="12"/><ellipse cx="375" cy="228" rx="16" ry="9"/><ellipse cx="349" cy="234" rx="19" ry="7"/>
+  </g>
+</svg>
